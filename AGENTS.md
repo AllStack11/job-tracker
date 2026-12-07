@@ -99,3 +99,5 @@ Owner decisions > accepted ADRs/specifications > engineering policy > approved i
 For role-specific completion criteria and handoffs, return to the role and workflow documents above.
 
 Reusable handoff formats and role startup prompts are indexed in the [agent workflow](docs/agents/workflow.md).
+
+Additional engineering references: [fitness functions](docs/engineering/architecture-fitness.md), [dependency management](docs/engineering/dependency-management.md), [traceability](docs/engineering/traceability.md), [threat model](docs/architecture/threat-model.md).
