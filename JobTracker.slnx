@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/apps/">
+    <Project Path="apps/api/JobTracker.Api.csproj" />
+    <Project Path="apps/worker/JobTracker.Worker.csproj" />
+  </Folder>
+</Solution>
