@@ -11,3 +11,5 @@ about: Architect-approved implementation scope
 ## Acceptance criteria
 ## Verification plan
 ## Risks and blockers
+
+<!-- Architect: use docs/agents/templates/implementation-spec.md for the detailed issue body; owner approval must be recorded before coding. -->
