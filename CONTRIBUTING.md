@@ -1,0 +1,1 @@
+Read AGENTS.md and docs/engineering/governance.md. External contributions pending CLA and licensing review; do not accept contributions until policy is established. Use approved issues, feature branches, tests and PR review.

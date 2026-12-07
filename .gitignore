@@ -1,0 +1,13 @@
+bin/
+obj/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.user
+*.pfx
+*.key
+TestResults/
+playwright-report/

@@ -1,0 +1,1 @@
+Report suspected vulnerabilities privately to the repository owner via GitHub private vulnerability reporting if enabled. Do not post secrets or exploit details publicly. Private reporting configuration pending initialization.
