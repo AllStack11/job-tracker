@@ -16,6 +16,28 @@ Canonical entry point for all agents, regardless of platform. This is an index, 
 | Coder | [Coder instructions](docs/agents/coder.md) |
 | Handoffs, reviews and delivery | [Agent workflow](docs/agents/workflow.md) |
 
+## Resume or continue work
+
+- Inspect branch, working tree, assigned issue, backlog and relevant open PRs; verify prior results against commits and CI.
+- Preserve other agents' uncommitted changes; do not repeat completed work or overwrite unknown changes.
+- Record progress, blockers and next steps in the issue/PR and [agent workflow](docs/agents/workflow.md).
+
+## Repository map (planned until scaffolded)
+
+| Path | Responsibility |
+|---|---|
+| `apps/api/`, `apps/worker/` | API host and background processing |
+| `apps/web/`, `apps/extension/` | React PWA and browser extension |
+| `src/Modules/`, `src/BuildingBlocks/` | Domain modules and shared primitives |
+| `packages/` | Shared UI and generated API client |
+| `tests/` | Automated verification |
+| `infrastructure/` | Deployment and observability |
+| `docs/`, `.github/` | Canonical documentation and repository automation |
+
+## Development commands — placeholder
+
+**Pending V0.0.1:** Replace this section with verified commands and prerequisites for dependency restore, local infrastructure, build, run, format/lint, unit/integration/E2E tests, migrations and CI-equivalent checks. Prefer a small unified command interface if approved. Until then, inspect actual manifests and scripts; do not assume commands exist or claim unrun checks succeeded.
+
 ## Product and planning
 
 | Looking for | Read |
@@ -51,6 +73,17 @@ Canonical entry point for all agents, regardless of platform. This is an index, 
 | Vulnerability reporting | [SECURITY.md](SECURITY.md) |
 | PR evidence format | [PR template](.github/pull_request_template.md) |
 | Implementation issue format | [Issue template](.github/ISSUE_TEMPLATE/implementation.md) |
+
+## Context and scoped instructions
+
+- Search existing code before introducing abstractions; load only task-relevant documentation.
+- Use current repository evidence rather than conversational recollection for implementation state; escalate conflicts with owner decisions.
+- Keep durable task state in issues, commits and PRs; avoid redundant documents and temporary files.
+- Discover applicable nested AGENTS.md files along the path being edited. Add them progressively when subsystem-specific guidance is needed; link canonical policies instead of repeating them. Nested guidance cannot weaken root guardrails.
+
+## Decision escalation
+
+Coder owns local implementation choices within approved scope; Architect owns task-specific design and review within accepted architecture. New architectural dependencies, schema/design deviations, breaking API changes, security exceptions and production actions require owner approval. See [governance](docs/engineering/governance.md) and role instructions for details.
 
 ## Authority and guardrails
 
