@@ -321,7 +321,7 @@ TAG ||--o{ APPLICATION_TAG : links
 APPLICATION ||--o{ INTERVIEW : schedules
 APPLICATION ||--o{ APPLICATION_CONTACT : links
 CONTACT ||--o{ APPLICATION_CONTACT : participates
-APPLICATION ||--o{ TASK : relates
+APPLICATION o|--o{ TASK : relates
 ```
 
 Logical cardinalities; standalone tasks also supported, so application link may be nullable. All tenant relations use workspace composite keys.
@@ -482,18 +482,22 @@ participant W as Worker
 participant G as Gmail
 participant P as PostgreSQL
 participant U as User
+participant A as API
 W->>P: Read checkpoint
 W->>G: Fetch incremental changes
 G-->>W: Messages and history cursor
 W->>W: Filter classify extract match
 W->>P: Deduplicate and persist events and suggestions
 W->>P: Advance checkpoint after durable processing
-P-->>U: Inbox suggestion
-U->>P: Review via API
+U->>A: Fetch inbox
+A->>P: Read authorized suggestions
+P-->>A: Suggestions
+A-->>U: Inbox suggestion
+U->>A: Review suggestion
 Note over W,G: Expired cursor triggers bounded resync
 ```
 
-User approval through API, not direct database access; raw retention minimized.
+User approval through API; raw retention minimized.
 
 ## D25 — Suggestion approval
 
@@ -590,7 +594,7 @@ Provider call not atomic with DB; no guarantee against duplicate billing.
 ```mermaid
 flowchart TD
 R[Immutable resume version] --> X[Extract evidence]
-J[Job description snapshot] --> Q[Extract requirements]
+J[Stored job description] --> Q[Extract requirements]
 X --> M[Deterministic and semantic matching]
 Q --> M
 M --> W[Weighted heuristic]
