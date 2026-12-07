@@ -253,6 +253,7 @@ job-tracker/
 | [Open issues](docs/architecture/open-issues.md) | Unresolved implementation decisions |
 | [Infrastructure](docs/operations/infrastructure.md) | Hosting, deployment and recovery |
 | [Quality](docs/engineering/quality.md) | Testing and verification policy |
+| [Coding standards](docs/engineering/coding-standards.md) | Mandatory style, comments, efficiency and security |
 | [Governance](docs/engineering/governance.md) | Branching, review and release rules |
 | [Agent instructions](AGENTS.md) | Canonical development instructions |
 
