@@ -1,12 +1,12 @@
 # TDD-002 — identity tenancy
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 015, 030, 059–065 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 015, 030, 059–065 ([register](../../adr/README.md)).
 
 ## Summary
 Authenticate users and prevent cross-workspace access.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Identity users, workspaces, memberships and revocable sessions; one personal workspace provisioned atomically with initial account workflow. Owner permission set initially; future roles not exposed. Cookie HttpOnly Secure host-only SameSite=Lax, antiforgery on mutations, session revocation checked server-side. Google sign-in separate from integration consent. Extension OpenIddict PKCE later. Password PBKDF2 calibrated, verification/reset expiring single-use, throttling; MFA/passkeys before public registration.

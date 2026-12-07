@@ -1,12 +1,12 @@
 # TDD-004 — persistence events worker
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 016, 023–025, 031, 034, 081 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 016, 023–025, 031, 034, 081 ([register](../../adr/README.md)).
 
 ## Summary
 Reliable transactions and background execution.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Module-owned DbContexts and schemas; UUIDv7, bigint version, UTC instants, explicit composite FKs. Central migration runner separate role; clean/upgrade tests, expand-contract. Outbox event ID, workspace, type/schema, aggregate version, payload, occurred/available, lease, attempts, processed/error. State/history/outbox same transaction. Consumer dedupe unique consumer/event, effect and receipt atomic where local.

@@ -1,12 +1,12 @@
 # TDD-009 — external integrations
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.3. ADRs: 051–054, 007, 064 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.3. ADRs: 051–054, 007, 064 ([register](../../adr/README.md)).
 
 ## Summary
 Explicit capture and human-reviewed synchronization.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 WXT Chromium MV3 React TS, OAuth code+PKCE, minimal permissions. Capture JSON-LD then DOM then visible text/optional AI/manual; review before save. Gmail polling checkpoint, initial bounded window, relevance/classification/extraction/matching, stable external event dedupe. Calendar one-way dedicated calendar, app authoritative.

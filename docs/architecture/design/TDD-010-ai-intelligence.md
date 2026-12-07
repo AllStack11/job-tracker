@@ -1,12 +1,12 @@
 # TDD-010 — ai intelligence
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.4–0.5. ADRs: 043–050, 074 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.4–0.5. ADRs: 043–050, 074 ([register](../../adr/README.md)).
 
 ## Summary
 Optional validated AI with cost and privacy controls.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Microsoft.Extensions.AI chat/embedding adapters; OpenRouter BYOK first, fast/balanced/reasoning/embedding profiles. Git prompt/schema versions, structured DTO validation, unknown null, no fabricated evidence. Async operation, reserve budget, provider call, validate, persist result/usage/reconcile. Cache workspace/source version/hash/model/prompt/scoring version.

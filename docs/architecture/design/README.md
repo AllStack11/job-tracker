@@ -18,4 +18,4 @@ Implementation references derived from approved architecture, not as-built docum
 | TDD-012 | [offline sync](TDD-012-offline-sync.md) | v1.0 |
 | TDD-013 | [operations security quality](TDD-013-operations-security-quality.md) | all releases |
 
-See [RFC register](../rfcs/README.md), [architecture overview](../architecture/system-architecture-overview.md), [diagram atlas](../architecture/system-architecture-diagrams.md).
+See [RFC register](../../rfcs/README.md), [architecture overview](../system-architecture-overview.md), [diagram atlas](../system-architecture-diagrams.md).

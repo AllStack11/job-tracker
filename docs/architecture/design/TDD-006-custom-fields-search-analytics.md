@@ -1,12 +1,12 @@
 # TDD-006 — custom fields search analytics
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.1–0.5. ADRs: 006, 018, 032–033, 041 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.1–0.5. ADRs: 006, 018, 032–033, 041 ([register](../../adr/README.md)).
 
 ## Summary
 Flexible queries without arbitrary SQL.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Definitions typed and workspace-owned; values unique application/definition; discriminator and typed constraints; stable option IDs, multi-select child rows, currency representation. Rename stable, archive preserves, type migration explicit. Saved view versioned JSON filters/sort/group/columns/mode. Allowlisted field/operator compiler, parameterized LINQ, nesting/count/page/time limits.

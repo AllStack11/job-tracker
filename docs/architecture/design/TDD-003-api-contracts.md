@@ -1,12 +1,12 @@
 # TDD-003 — api contracts
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 036–042, 019 ([register](../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.0.2. ADRs: 036–042, 019 ([register](../../adr/README.md)).
 
 ## Summary
 Stable versioned REST and generated client.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Workspace path /api/workspaces/{workspaceId}; global /me and discovery. Required X-API-Version: 1. DTO camelCase, UUID strings, UTC ISO8601. POST returns 201 Location ETag; merge patch omitted unchanged, null clears allowed, arrays replace; explicit transitions. If-Match missing 428/stale 412. RFC9457 safe errors with code/traceId/errors. Search typed filters and offset default25 max100 with deterministic ID tie. Bulk atomic proposed cap100.
