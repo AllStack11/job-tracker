@@ -12,5 +12,5 @@ Core license: AGPL-3.0-only. Public API SDK planned Apache-2.0. The official lic
 - [System architecture diagram atlas](docs/architecture/system-architecture-diagrams.md) — 40 diagrams from context to implementation flows.
 
 ## Implementation design
-- [Technical design documents](docs/architecture/design/README.md)
+- [Technical design documents](docs/design/README.md)
 - [RFC register and open technical decisions](docs/rfcs/README.md)

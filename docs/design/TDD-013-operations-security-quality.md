@@ -1,12 +1,12 @@
 # TDD-013 — operations security quality
 
-Status: Design baseline / implementation details subject to architect review. Release: all releases. ADRs: 035, 068–096, 089 ([register](../../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: all releases. ADRs: 035, 068–096, 089 ([register](../adr/README.md)).
 
 ## Summary
 Reproducible safe deployment and measurable reliability.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Home Ubuntu Compose Caddy/cloudflared/API/worker/PG/Alloy, optional scanner; private DB, Tailscale admin. SOPS+age protected mounted secrets, Data Protection key ring external protection. GHCR immutable digests, manual owner approval, staging separate, privileged migrator. Daily encrypted offsite S3 backup, key ring recovery, 30d retention, monthly restore.

@@ -1,12 +1,12 @@
 # TDD-012 — offline sync
 
-Status: Design baseline / implementation details subject to architect review. Release: v1.0. ADRs: 067, 019, 031 ([register](../../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v1.0. ADRs: 067, 019, 031 ([register](../adr/README.md)).
 
 ## Summary
 Restricted opt-in offline data and conflict recovery.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Dexie IndexedDB workspace/user partition; shell service worker, opt-in applications/tasks/interviews, notes configurable; no credentials/email/resume binaries by default. Client UUIDv7, mutation ID, base version and effective time. Dedicated change feed with durable sequence and tombstones, not outbox.

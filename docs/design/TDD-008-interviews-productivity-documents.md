@@ -1,12 +1,12 @@
 # TDD-008 — interviews productivity documents
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.2. ADRs: 029, 096, 025 ([register](../../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.2. ADRs: 029, 096, 025 ([register](../adr/README.md)).
 
 ## Summary
 Career CRM and secure immutable documents.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Interviews independent rounds with timezone, participants, outcome, prep and feedback; tasks linked or standalone, origin and due dates; durable reminders/notifications. Documents metadata/version/content separate; immutable versions, SHA256, provider per version, initial bytea, max10MB. Attachment references version.

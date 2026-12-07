@@ -1,12 +1,12 @@
 # TDD-011 — automation webhooks
 
-Status: Design baseline / implementation details subject to architect review. Release: v0.5. ADRs: 055–058, 007 ([register](../../adr/README.md)).
+Status: Design baseline / implementation details subject to architect review. Release: v0.5. ADRs: 055–058, 007 ([register](../adr/README.md)).
 
 ## Summary
 Durable declarative workflows.
 
 ## Scope and dependencies
-Implement only in the stated release or approved prerequisite slice. Follow [system design](../system-design.md), [quality policy](../../engineering/quality.md) and [backlog](../../product/backlog.md). No unrelated module changes.
+Implement only in the stated release or approved prerequisite slice. Follow [system design](../architecture/system-design.md), [quality policy](../engineering/quality.md) and [backlog](../product/backlog.md). No unrelated module changes.
 
 ## Components and data contracts
 Versioned rule JSON trigger/condition/delay/action, form builder, no arbitrary code. Persist execution and step state; Hangfire schedules continuation. Recheck condition and transition correlation after delay. Trusted authored task/reminder actions preauthorized; application mutations require suggestion approval; no auto-send.
