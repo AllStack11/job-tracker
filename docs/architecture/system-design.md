@@ -1,4 +1,6 @@
 # System design
+
+Start with the [system architecture overview](system-architecture-overview.md) for a layered explanation and the [diagram atlas](system-architecture-diagrams.md) for 40 visual references. This document retains the consolidated design baseline.
 ## Architecture
 .NET 10 LTS ASP.NET Core Minimal APIs, EF Core, FluentValidation, PostgreSQL/pgvector, Hangfire PostgreSQL storage, React/Vite/TypeScript, TanStack Router/Query/Table/Virtual, shadcn/ui/Tailwind/Lucide, dnd-kit, RHF/Zod, Recharts. Same-origin Caddy serves SPA, /api, /hubs; independent API and worker containers. SignalR invalidates cached queries, REST authoritative. WXT extension, Dexie/Workbox offline later. OpenAPI/Scalar/Orval. pnpm workspace, central NuGet packages, nullable/analyzers, pinned SDKs. Compose baseline, optional Aspire. No Redis until justified; no Kubernetes, Kafka, microservices, event sourcing, generic repository, GraphQL or multi-agent runtime.
 
