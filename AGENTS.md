@@ -97,3 +97,5 @@ Owner decisions > accepted ADRs/specifications > engineering policy > approved i
 - Owner approves architecture changes and merges.
 
 For role-specific completion criteria and handoffs, return to the role and workflow documents above.
+
+Reusable handoff formats and role startup prompts are indexed in the [agent workflow](docs/agents/workflow.md).
