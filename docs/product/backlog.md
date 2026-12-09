@@ -10,7 +10,7 @@ Planning IDs, not GitHub issues. Each work package requires architect-approved s
 | JT-002 | Product specification review | Reviewed specification and owner acceptance | ☑ | Product specification approved in design sessions; bootstrap PR merged. |
 | JT-003 | System design and ADR review | Reviewed specification and owner acceptance | ☑ | System design and ADR register approved; bootstrap PR merged. |
 | JT-004 | Agent governance | Reviewed specification and owner acceptance | ☑ | Agent governance approved; bootstrap PR merged. |
-| JT-005 | .NET solution scaffold | Applicable automated tests, documented behavior and architect review | ☐ |  |
+| JT-005 | .NET solution scaffold | Applicable automated tests, documented behavior and architect review | ☑ | Owner accepted and merged [PR #14](https://github.com/AllStack11/job-tracker/pull/14); [Windows verification](https://github.com/AllStack11/job-tracker/pull/14#issuecomment-7497977885). Owner accepts the missing CI gate during bootstrap; follow-up JT-010. |
 | JT-006 | React Vite scaffold | Applicable automated tests, documented behavior and architect review | ☐ |  |
 | JT-007 | Compose PostgreSQL | Applicable automated tests, documented behavior and architect review | ☐ |  |
 | JT-008 | Backend test harness | Applicable automated tests, documented behavior and architect review | ☐ |  |
