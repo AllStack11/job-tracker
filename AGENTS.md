@@ -49,7 +49,63 @@ dotnet run --project apps/api/JobTracker.Api.csproj --no-build --no-restore --ur
 dotnet run --project apps/worker/JobTracker.Worker.csproj --no-build --no-restore
 ```
 
-Run each host in its own terminal; stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, frontend, test, migration and CI-equivalent commands remain pending their respective work packages; inspect actual manifests and scripts rather than assuming they exist.
+Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, test, migration and CI-equivalent commands remain pending their respective work packages.
+
+### Web app
+
+On Windows or Linux, install [Node.js 24.23.0 LTS](https://nodejs.org/dist/v24.23.0/) with its bundled Corepack. Enable pnpm once with write access to the Node installation directory. Corepack activates pnpm 11.29.0 from the `packageManager` pin when you run pnpm from the repository root.
+
+#### Windows PowerShell
+
+Use the `.cmd` shims so PowerShell can run the commands under its default script execution policy.
+
+```powershell
+corepack.cmd enable pnpm
+```
+
+From the repository root, run these checks.
+
+```powershell
+node --version
+pnpm.cmd --version
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd --filter @job-tracker/web typecheck
+pnpm.cmd --filter @job-tracker/web lint
+pnpm.cmd --filter @job-tracker/web format:check
+pnpm.cmd --filter @job-tracker/web build
+```
+
+```powershell
+pnpm.cmd --filter @job-tracker/web dev
+pnpm.cmd --filter @job-tracker/web preview
+```
+
+#### Linux
+
+```sh
+corepack enable pnpm
+```
+
+From the repository root, run these checks.
+
+```sh
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm --filter @job-tracker/web typecheck
+pnpm --filter @job-tracker/web lint
+pnpm --filter @job-tracker/web format:check
+pnpm --filter @job-tracker/web build
+```
+
+```sh
+pnpm --filter @job-tracker/web dev
+pnpm --filter @job-tracker/web preview
+```
+
+Run the server commands separately. Open `http://127.0.0.1:5173` for dev. After building, use preview to serve `apps/web/dist/` at `http://127.0.0.1:4173`. Stop each server with Ctrl+C. The scaffold runs without the API, worker or database.
+
+Run `node --test apps/web/web-commands.test.mjs` from the repository root to check that the documented Windows commands use the appropriate shims and match the Linux workflow.
 
 ## Product and planning
 
