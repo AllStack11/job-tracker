@@ -49,7 +49,23 @@ dotnet run --project apps/api/JobTracker.Api.csproj --no-build --no-restore --ur
 dotnet run --project apps/worker/JobTracker.Worker.csproj --no-build --no-restore
 ```
 
-Run each host in its own terminal; stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, frontend, test, migration and CI-equivalent commands remain pending their respective work packages; inspect actual manifests and scripts rather than assuming they exist.
+Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, test, migration and CI-equivalent commands remain pending their respective work packages.
+
+### Web app
+
+On Windows or Linux, install [Node.js 24.23.0 LTS](https://nodejs.org/dist/v24.23.0/) with its bundled Corepack. Run `corepack enable pnpm` once with write access to the Node installation directory. From the repository root, Corepack activates pnpm 11.29.0 using the `packageManager` pin in `package.json`.
+
+```sh
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm --filter @job-tracker/web typecheck
+pnpm --filter @job-tracker/web lint
+pnpm --filter @job-tracker/web format:check
+pnpm --filter @job-tracker/web build
+```
+
+Run `pnpm --filter @job-tracker/web dev` and open `http://127.0.0.1:5173`. After building, run `pnpm --filter @job-tracker/web preview` and open `http://127.0.0.1:4173`. Stop each server with Ctrl+C. The scaffold runs without the API, worker or database. The static build is written to `apps/web/dist/`.
 
 ## Product and planning
 
