@@ -34,9 +34,22 @@ Canonical entry point for all agents, regardless of platform. This is an index, 
 | `infrastructure/` | Deployment and observability |
 | `docs/`, `.github/` | Canonical documentation and repository automation |
 
-## Development commands — placeholder
+## Development commands
 
-**Pending V0.0.1:** Replace this section with verified commands and prerequisites for dependency restore, local infrastructure, build, run, format/lint, unit/integration/E2E tests, migrations and CI-equivalent checks. Prefer a small unified command interface if approved. Until then, inspect actual manifests and scripts; do not assume commands exist or claim unrun checks succeeded.
+Install the .NET 10.0.404 SDK specified by `global.json` (including the ASP.NET Core shared framework), and run these commands from the repository root. Verified on Windows with this SDK:
+
+```sh
+dotnet --version
+dotnet sln JobTracker.slnx list
+dotnet restore JobTracker.slnx
+dotnet restore JobTracker.slnx --locked-mode
+dotnet build JobTracker.slnx --no-restore
+dotnet format JobTracker.slnx --verify-no-changes --no-restore
+dotnet run --project apps/api/JobTracker.Api.csproj --no-build --no-restore --urls http://127.0.0.1:5188
+dotnet run --project apps/worker/JobTracker.Worker.csproj --no-build --no-restore
+```
+
+Run each host in its own terminal; stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, frontend, test, migration and CI-equivalent commands remain pending their respective work packages; inspect actual manifests and scripts rather than assuming they exist.
 
 ## Product and planning
 
