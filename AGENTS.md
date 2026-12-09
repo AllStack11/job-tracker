@@ -95,6 +95,8 @@ docker compose --env-file .env.smoke -p jt007-smoke down
 docker compose --env-file .env.smoke -p jt007-smoke down --volumes
 ```
 
+Run `node --test postgres-compose.test.mjs` with Docker and native `psql` on PATH to verify the Compose lifecycle on Windows or Linux. The test creates two disposable projects with generated passwords and loopback ports and removes their volumes after the run.
+
 ### Web app
 
 On Windows or Linux, install [Node.js 24.23.0 LTS](https://nodejs.org/dist/v24.23.0/) with its bundled Corepack. Enable pnpm once with write access to the Node installation directory. Corepack activates pnpm 11.29.0 from the `packageManager` pin when you run pnpm from the repository root.
