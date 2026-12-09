@@ -27,3 +27,15 @@ test("Windows PowerShell documents the web workflow with Corepack and pnpm comma
     ),
   );
 });
+
+test("the web formatting check includes the documentation regression test", () => {
+  const webPackage = JSON.parse(
+    readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+  );
+  const formatTargets = webPackage.scripts["format:check"].split(/\s+/);
+
+  assert.ok(
+    formatTargets.includes("web-commands.test.mjs"),
+    "The standard formatting check should cover this file",
+  );
+});

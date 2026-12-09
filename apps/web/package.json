@@ -6,7 +6,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "format:check": "prettier --check ../../package.json ../../pnpm-workspace.yaml index.html package.json tsconfig.json vite.config.ts eslint.config.mjs src",
+    "format:check": "prettier --check ../../package.json ../../pnpm-workspace.yaml index.html package.json tsconfig.json vite.config.ts eslint.config.mjs src web-commands.test.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
