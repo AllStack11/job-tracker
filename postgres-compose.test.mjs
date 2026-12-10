@@ -19,9 +19,7 @@ const environment = Object.fromEntries(
 function run(
   command,
   args,
-  expected = 0,
-  env = environment,
-  timeoutMs = 120_000,
+  { expected = 0, env = environment, timeoutMs = 120_000, expectedError } = {},
 ) {
   const result = spawnSync(command, args, {
     cwd: root,
@@ -35,6 +33,7 @@ function run(
     expected,
     `${command} ${args.join(" ")}\n${result.stderr}`,
   );
+  if (expectedError) assert.match(result.stderr, expectedError);
   return result.stdout.trim();
 }
 
@@ -68,9 +67,7 @@ function disposableProject(directory, suffix) {
         name,
         ...args,
       ],
-      expected,
-      environment,
-      timeoutMs,
+      { expected, timeoutMs },
     );
 
   return { name, envFile, password, compose };
@@ -86,7 +83,7 @@ function writeSettings(project, port) {
   );
 }
 
-function sql(port, password, args, expected) {
+function sql(port, password, args, expected, expectedError) {
   return run(
     "psql",
     [
@@ -102,8 +99,17 @@ function sql(port, password, args, expected) {
       "job_tracker",
       ...args,
     ],
-    expected,
-    { ...environment, PGPASSWORD: password, PGCONNECT_TIMEOUT: "5" },
+    {
+      expected,
+      expectedError,
+      // Host-side TCP and SCRAM can take several seconds on an emulated guest.
+      env: {
+        ...environment,
+        LC_ALL: "C",
+        PGPASSWORD: password,
+        PGCONNECT_TIMEOUT: "45",
+      },
+    },
   );
 }
 
@@ -189,7 +195,13 @@ test("the local PostgreSQL projects support authenticated smoke checks and isola
           ]),
           "job_tracker|job_tracker",
         );
-        sql(firstPort, randomUUID(), ["-Atc", "SELECT 1"], 2);
+        sql(
+          firstPort,
+          randomUUID(),
+          ["-Atc", "SELECT 1"],
+          2,
+          /password authentication failed/i,
+        );
         assert.equal(sql(firstPort, first.password, extensionCount), "0");
         sql(firstPort, first.password, ["-f", smoke]);
 
