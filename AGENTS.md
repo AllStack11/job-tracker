@@ -53,7 +53,7 @@ Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped
 
 ### Local PostgreSQL
 
-Use a local Docker daemon with the default bridge networking settings, Docker Engine 28.0 or later, and the Compose plugin v2.20 or later. On Windows, use Docker Desktop in Linux container mode. Engine 28.0 includes the [loopback publishing fix](https://docs.docker.com/engine/network/port-publishing/). Install the PostgreSQL `psql` client on the host and add it to your PATH. The database runs independently of the API, worker and web app.
+Use a local Docker daemon with the default bridge networking settings, Docker Engine 28.0 or later, and the Compose plugin v2.20.2 or later for the startup probe interval. On Windows, use Docker Desktop in Linux container mode. Engine 28.0 includes the [loopback publishing fix](https://docs.docker.com/engine/network/port-publishing/). Install the PostgreSQL `psql` client on the host and add it to your PATH. The database runs independently of the API, worker and web app.
 
 Run these commands from the repository root. Create a local `.env` only if it does not already exist.
 
@@ -71,20 +71,20 @@ The following commands work in PowerShell and on Linux.
 
 ```sh
 docker compose config --quiet
-docker compose up -d --wait --wait-timeout 60
+docker compose up -d --wait --wait-timeout 600
 docker compose ps
 docker compose port postgres 5432
 psql -X -h 127.0.0.1 -p 5432 -U job_tracker -d job_tracker -W
 docker compose down
 ```
 
-Expect a healthy service and a mapping of `127.0.0.1:5432`. Enter the local password at the `psql` prompt and use `\q` to exit. If the port is occupied, set `POSTGRES_PORT` to a free port in `.env`, rerun `up`, and use that port with `psql`. Keep the same Compose project name to reuse the volume after `down`. Give each simultaneous checkout a distinct project name with `-p` and its own host port.
+Expect a healthy service and a mapping of `127.0.0.1:5432`. Compose returns as soon as the service is healthy. The ten-minute upper bound allows first-time database initialization on slower hosts. If startup fails, inspect `docker compose logs postgres` before retrying. Enter the local password at the `psql` prompt and use `\q` to exit. If the port is occupied, set `POSTGRES_PORT` to a free port in `.env`, rerun `up`, and use that port with `psql`. Keep the same Compose project name to reuse the volume after `down`. Give each simultaneous checkout a distinct project name with `-p` and its own host port.
 
 For the pgvector smoke check, choose an unused project name and host port. Copy `.env.example` to `.env.smoke`, then give it a separate local password and set `POSTGRES_PORT=55432`. Run the commands below with that file and the example project name, replacing the name and port if they are already in use. The SQL check creates the extension inside a transaction, asserts a vector distance and rolls back on success. `psql` exits nonzero on SQL errors.
 
 ```sh
 docker compose --env-file .env.smoke -p jt007-smoke config --quiet
-docker compose --env-file .env.smoke -p jt007-smoke up -d --wait --wait-timeout 60
+docker compose --env-file .env.smoke -p jt007-smoke up -d --wait --wait-timeout 600
 psql -X -h 127.0.0.1 -p 55432 -U job_tracker -d job_tracker -W -f postgres-smoke.sql
 docker compose --env-file .env.smoke -p jt007-smoke down
 ```

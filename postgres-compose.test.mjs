@@ -9,18 +9,25 @@ import { test } from "node:test";
 
 const root = import.meta.dirname;
 const smoke = join(root, "postgres-smoke.sql");
+const startupWaitSeconds = 600;
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(
     ([key]) => !/^(COMPOSE_|PG|POSTGRES_)/i.test(key),
   ),
 );
 
-function run(command, args, expected = 0, env = environment) {
+function run(
+  command,
+  args,
+  expected = 0,
+  env = environment,
+  timeoutMs = 120_000,
+) {
   const result = spawnSync(command, args, {
     cwd: root,
     env,
     encoding: "utf8",
-    timeout: 120_000,
+    timeout: timeoutMs,
   });
   if (result.error) throw result.error;
   assert.equal(
@@ -48,7 +55,7 @@ function disposableProject(directory, suffix) {
   const name = `jt007-regression-${randomUUID()}-${suffix}`;
   const envFile = join(directory, `${suffix}.env`);
   const password = randomUUID();
-  const compose = (args, expected) =>
+  const compose = (args, expected, timeoutMs) =>
     run(
       "docker",
       [
@@ -62,6 +69,8 @@ function disposableProject(directory, suffix) {
         ...args,
       ],
       expected,
+      environment,
+      timeoutMs,
     );
 
   return { name, envFile, password, compose };
@@ -98,12 +107,40 @@ function sql(port, password, args, expected) {
   );
 }
 
+test("the guide documents the same bounded startup for ordinary and smoke projects", () => {
+  const guide = readFileSync(join(root, "AGENTS.md"), "utf8");
+  const [, postgresSection] = guide.split(/^### Local PostgreSQL\r?$/m);
+  assert.ok(postgresSection, "The guide should document local PostgreSQL");
+  const startupCommands = [
+    ...postgresSection
+      .split(/^#{1,3} /m)[0]
+      .matchAll(/^docker compose[^\r\n]* up[^\r\n]*/gm),
+  ].map(([command]) => command);
+  assert.deepEqual(startupCommands, [
+    `docker compose up -d --wait --wait-timeout ${startupWaitSeconds}`,
+    `docker compose --env-file .env.smoke -p jt007-smoke up -d --wait --wait-timeout ${startupWaitSeconds}`,
+  ]);
+});
+
 test("the local PostgreSQL projects support authenticated smoke checks and isolated volumes", async (t) => {
   const directory = mkdtempSync(join(tmpdir(), "jt007-regression-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const first = disposableProject(directory, "first");
   const second = disposableProject(directory, "second");
-  const start = ["up", "-d", "--wait", "--wait-timeout", "60"];
+  function start(project, expected = 0) {
+    const started = performance.now();
+    project.compose(
+      ["up", "-d", "--wait", "--wait-timeout", String(startupWaitSeconds)],
+      expected,
+      // The subprocess also covers image pull and container creation before Compose starts its wait.
+      startupWaitSeconds * 1000 + 300_000,
+    );
+    if (expected === 0) {
+      t.diagnostic(
+        `PostgreSQL startup took ${Math.round(performance.now() - started)} ms`,
+      );
+    }
+  }
   const reset = ["down", "--volumes"];
   const extensionCount = [
     "-Atc",
@@ -126,7 +163,7 @@ test("the local PostgreSQL projects support authenticated smoke checks and isola
   let secondNeedsCleanup = false;
   try {
     first.compose(["config", "--quiet"]);
-    first.compose(start);
+    start(first);
 
     await t.test(
       "host TCP requires the password and the vector check rolls back",
@@ -187,15 +224,15 @@ test("the local PostgreSQL projects support authenticated smoke checks and isola
           `${createSentinel}; INSERT INTO jt007_sentinel VALUES (19)`,
         ]);
         first.compose(["down"]);
-        first.compose(start);
+        start(first);
         assert.equal(sql(firstPort, first.password, readSentinel), "19");
 
         writeSettings(second, firstPort);
         secondNeedsCleanup = true;
-        second.compose(start, 1);
+        start(second, 1);
         const secondPort = await freePort();
         writeSettings(second, secondPort);
-        second.compose(start);
+        start(second);
         assert.equal(
           second.compose(["port", "postgres", "5432"]),
           `127.0.0.1:${secondPort}`,
