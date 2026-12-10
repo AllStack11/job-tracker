@@ -53,7 +53,7 @@ Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped
 
 ### Local PostgreSQL
 
-Use a local Docker daemon with the default bridge networking settings, Docker Engine 28.0 or later, and the Compose plugin v2.20.2 or later for the startup probe interval. On Windows, use Docker Desktop in Linux container mode. Engine 28.0 includes the [loopback publishing fix](https://docs.docker.com/engine/network/port-publishing/). Install the PostgreSQL `psql` client on the host and add it to your PATH. The database runs independently of the API, worker and web app.
+Use a local Docker daemon with the default bridge networking settings, Docker Engine 28.0 or later, and the Compose plugin v2.24.0 or later. On Windows, use Docker Desktop in Linux container mode. Engine 28.0 includes the [loopback publishing fix](https://docs.docker.com/engine/network/port-publishing/). Compose v2.24.0 passes the [startup probe interval](https://github.com/docker/compose/blob/v2.24.0/pkg/compose/convert.go#L66-L85) to Docker Engine. Install the PostgreSQL `psql` client on the host and add it to your PATH. The database runs independently of the API, worker and web app.
 
 Run these commands from the repository root. Create a local `.env` only if it does not already exist.
 
