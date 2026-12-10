@@ -49,7 +49,53 @@ dotnet run --project apps/api/JobTracker.Api.csproj --no-build --no-restore --ur
 dotnet run --project apps/worker/JobTracker.Worker.csproj --no-build --no-restore
 ```
 
-Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Local infrastructure, test, migration and CI-equivalent commands remain pending their respective work packages.
+Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Test, migration and CI-equivalent commands remain pending their respective work packages.
+
+### Local PostgreSQL
+
+Use a local Docker daemon with the default bridge networking settings, Docker Engine 28.0 or later, and the Compose plugin v2.24.0 or later. On Windows, use Docker Desktop in Linux container mode. Engine 28.0 includes the [loopback publishing fix](https://docs.docker.com/engine/network/port-publishing/). Compose v2.24.0 passes the [startup probe interval](https://github.com/docker/compose/blob/v2.24.0/pkg/compose/convert.go#L66-L85) to Docker Engine. Install the PostgreSQL `psql` client on the host and add it to your PATH. The database runs independently of the API, worker and web app.
+
+Run these commands from the repository root. Create a local `.env` only if it does not already exist.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+```sh
+test -e .env || cp .env.example .env
+```
+
+In `.env`, set `POSTGRES_PASSWORD` to a unique local password. Single-quote the value if it includes `$`. Keep the ignored `.env` private. Shell variables override values from `.env` and `--env-file`, so clear any exported `POSTGRES_PASSWORD` or `POSTGRES_PORT` before using the files. PostgreSQL reads the bootstrap password on first initialization. Editing `.env` later does not change the existing database password. Change it interactively with `\password` in `psql` and update `.env` to match.
+
+The following commands work in PowerShell and on Linux.
+
+```sh
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 600
+docker compose ps
+docker compose port postgres 5432
+psql -X -h 127.0.0.1 -p 5432 -U job_tracker -d job_tracker -W
+docker compose down
+```
+
+Expect a healthy service and a mapping of `127.0.0.1:5432`. Compose returns as soon as the service is healthy. The ten-minute upper bound allows first-time database initialization on slower hosts. If startup fails, inspect `docker compose logs postgres` before retrying. Enter the local password at the `psql` prompt and use `\q` to exit. If the port is occupied, set `POSTGRES_PORT` to a free port in `.env`, rerun `up`, and use that port with `psql`. Keep the same Compose project name to reuse the volume after `down`. Give each simultaneous checkout a distinct project name with `-p` and its own host port.
+
+For the pgvector smoke check, choose an unused project name and host port. Copy `.env.example` to `.env.smoke`, then give it a separate local password and set `POSTGRES_PORT=55432`. Run the commands below with that file and the example project name, replacing the name and port if they are already in use. The SQL check creates the extension inside a transaction, asserts a vector distance and rolls back on success. `psql` exits nonzero on SQL errors.
+
+```sh
+docker compose --env-file .env.smoke -p jt007-smoke config --quiet
+docker compose --env-file .env.smoke -p jt007-smoke up -d --wait --wait-timeout 600
+psql -X -h 127.0.0.1 -p 55432 -U job_tracker -d job_tracker -W -f postgres-smoke.sql
+docker compose --env-file .env.smoke -p jt007-smoke down
+```
+
+**Destructive reset.** This command deletes the named disposable project's PostgreSQL volume and all its data. Confirm the name is your disposable project before running it.
+
+```sh
+docker compose --env-file .env.smoke -p jt007-smoke down --volumes
+```
+
+Run `node --test postgres-compose.test.mjs` with Docker and native `psql` on PATH to verify the Compose lifecycle on Windows or Linux. The test creates two disposable projects with generated passwords and loopback ports and removes their volumes after the run.
 
 ### Web app
 
