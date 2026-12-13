@@ -49,7 +49,24 @@ dotnet run --project apps/api/JobTracker.Api.csproj --no-build --no-restore --ur
 dotnet run --project apps/worker/JobTracker.Worker.csproj --no-build --no-restore
 ```
 
-Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Test, migration and CI-equivalent commands remain pending their respective work packages.
+Run each host in its own terminal and stop it with Ctrl+C. The API has no mapped routes, and the worker idles until shutdown. Migration and CI commands remain pending their respective work packages.
+
+### Backend tests
+
+Use the .NET SDK pinned in `global.json` and Node.js 24. From the repository root, restore and build using the commands above. The same suite commands work in Windows PowerShell and Linux.
+
+```sh
+node tests/run-backend-tests.mjs fast
+node tests/run-backend-tests.mjs database
+node tests/run-backend-tests.mjs full
+```
+
+- **Fast** runs five architecture cases and one API startup test without Docker. The graph checks evaluate both existing hosts and their project references. Module-specific AF-01/02 checks follow when module targets exist.
+- **Database** runs two PostgreSQL tests. Use local Docker Engine 28 or later in Linux container mode with default bridge networking. Windows uses Docker Desktop. The fixture uses the local Unix socket or Windows named pipe and honors a local `DOCKER_HOST` override. The PostgreSQL 18 image is pinned by digest and is pulled on first use. The fixture uses its own loopback port, generated credentials and disposable data.
+- **Full** runs all three groups. Each group fails if it discovers zero tests or reports a skipped or failed test.
+
+If discovery fails, confirm the pinned SDK with `dotnet --version`, check the test projects with `dotnet sln JobTracker.slnx list`, and rebuild. For database startup failures, check `docker version`, local Docker endpoint settings, access to Docker Hub and Docker resources. Startup and authenticated TCP readiness share a two-minute deadline. The fixture suppresses provider output that could expose credentials. After an interrupted run or a cleanup failure, find the affected container with `docker ps -a --filter label=job-tracker.fixture=jt008-postgres`. Once you confirm its owning run has ended, remove that container by name with `docker rm -fv <fixture-container-name>`.
+
 
 ### Local PostgreSQL
 

@@ -3,4 +3,8 @@
     <Project Path="apps/api/JobTracker.Api.csproj" />
     <Project Path="apps/worker/JobTracker.Worker.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JobTracker.ArchitectureTests/JobTracker.ArchitectureTests.csproj" />
+    <Project Path="tests/JobTracker.IntegrationTests/JobTracker.IntegrationTests.csproj" />
+  </Folder>
 </Solution>
